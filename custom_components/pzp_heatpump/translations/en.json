@@ -1,0 +1,1078 @@
+{
+  "title": "PZP / Kermi Heat Pump",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect heat pump",
+        "description": "Address of the heat pump controller. Setting up only reads.",
+        "data": {
+          "host": "IP address or host name",
+          "port": "Port",
+          "unit_id": "Modbus unit ID"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "data": {
+          "host": "IP address or host name",
+          "port": "Port",
+          "unit_id": "Modbus unit ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer over Modbus TCP. The controller serves few connections at once; try again in two minutes.",
+      "not_supported": "This device is not a PZP / Kermi controller."
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "reconfigure_successful": "Connection changed",
+      "unique_id_mismatch": "This is a different heat pump"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "The limits apply to values entered in Home Assistant. Keep the maximum within what your floor heating tolerates.",
+        "data": {
+          "scan_interval": "Polling interval",
+          "buffer_setpoint_min": "Buffer setpoint: Minimum",
+          "buffer_setpoint_max": "Buffer setpoint: Maximum",
+          "dhw_setpoint_min": "Hot water setpoint: Minimum",
+          "dhw_setpoint_max": "Hot water setpoint: Maximum"
+        }
+      }
+    },
+    "error": {
+      "invalid_range": "Each minimum must be below its maximum."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "operating_state": {
+        "name": "Operating state",
+        "state": {
+          "fault": "Fault",
+          "utility_lock": "Utility lock",
+          "defrost": "Defrosting",
+          "hot_water": "Charging hot water",
+          "buffer": "Charging buffer",
+          "standby": "Standby",
+          "idle": "Compressor idle"
+        }
+      },
+      "heat_pump_return": {
+        "name": "Return (B01)"
+      },
+      "heat_pump_flow": {
+        "name": "Flow (B02)"
+      },
+      "evaporator_ambient": {
+        "name": "Evaporator ambient (B03)"
+      },
+      "evaporator_surface": {
+        "name": "Evaporator surface (B04)"
+      },
+      "buffer_temperature": {
+        "name": "Buffer tank (B11)"
+      },
+      "dhw_temperature": {
+        "name": "Hot water tank (B12)"
+      },
+      "mixer_1_temperature": {
+        "name": "Flow after mixer 1 (B13)"
+      },
+      "mixer_2_temperature": {
+        "name": "Flow after mixer 2 (B14)"
+      },
+      "outdoor_temperature": {
+        "name": "Outdoor (B17)"
+      },
+      "room_1_temperature": {
+        "name": "Room manager 1"
+      },
+      "room_2_temperature": {
+        "name": "Room manager 2"
+      },
+      "room_3_temperature": {
+        "name": "Room manager 3"
+      },
+      "room_4_temperature": {
+        "name": "Room manager 4"
+      },
+      "brine_in": {
+        "name": "Brine from ground (B07)"
+      },
+      "brine_out": {
+        "name": "Brine to ground (B08)"
+      },
+      "pool_temperature": {
+        "name": "Pool (B16)"
+      },
+      "cooling_return": {
+        "name": "Cooling return (B10)"
+      },
+      "heating_flow": {
+        "name": "Flow to heating system (B19)"
+      },
+      "dhw_info_temperature": {
+        "name": "Hot water, information (B18)"
+      },
+      "outdoor_average_season": {
+        "name": "Outdoor average for season"
+      },
+      "outdoor_average_control": {
+        "name": "Outdoor average for control"
+      },
+      "compressor_available_power": {
+        "name": "Power available for compressor"
+      },
+      "max_power_input": {
+        "name": "Maximum heat pump power input"
+      },
+      "season": {
+        "name": "Season",
+        "state": {
+          "winter": "Winter",
+          "summer": "Summer"
+        }
+      },
+      "mixer_1_target": {
+        "name": "Mixer 1 target"
+      },
+      "mixer_2_target": {
+        "name": "Mixer 2 target"
+      },
+      "dhw_target": {
+        "name": "Hot water target, active"
+      },
+      "dhw_hysteresis": {
+        "name": "Hot water hysteresis, active"
+      },
+      "screed_progress": {
+        "name": "Screed heating progress"
+      },
+      "screed_target": {
+        "name": "Screed heating temperature"
+      },
+      "heating_target": {
+        "name": "Heating setpoint"
+      },
+      "buffer_hysteresis": {
+        "name": "Buffer hysteresis, active"
+      },
+      "dhw_preheat_target": {
+        "name": "Hot water preheating setpoint"
+      },
+      "buffer_target": {
+        "name": "Buffer target, active"
+      },
+      "buffer_control_temperature": {
+        "name": "Heating return used by control"
+      },
+      "mixer_1_cooling_target": {
+        "name": "Mixer 1 cooling target"
+      },
+      "mixer_2_cooling_target": {
+        "name": "Mixer 2 cooling target"
+      },
+      "cooling_target": {
+        "name": "Cooling target, active"
+      },
+      "bivalence_heating": {
+        "name": "Bivalence state heating"
+      },
+      "bivalence_dhw": {
+        "name": "Bivalence state hot water"
+      },
+      "circuit_count": {
+        "name": "Heating circuits"
+      },
+      "mixer_count": {
+        "name": "Mixing valves"
+      },
+      "heating_curve": {
+        "name": "Heating curve"
+      },
+      "heating_curve_mixer_1": {
+        "name": "Heating curve mixer 1"
+      },
+      "heating_curve_mixer_2": {
+        "name": "Heating curve mixer 2"
+      },
+      "state_word": {
+        "name": "State word"
+      },
+      "plc_ai0": {
+        "name": "PLC analog input 0"
+      },
+      "plc_ai1": {
+        "name": "PLC analog input 1"
+      },
+      "plc_ai2": {
+        "name": "PLC analog input 2"
+      },
+      "plc_ai3": {
+        "name": "PLC analog input 3"
+      },
+      "plc_ai4": {
+        "name": "PLC analog input 4"
+      },
+      "plc_ai5": {
+        "name": "PLC analog input 5"
+      },
+      "cib1_ai1": {
+        "name": "CIB 1 analog input 1"
+      },
+      "cib1_ai2": {
+        "name": "CIB 1 analog input 2"
+      },
+      "cib6_ai1": {
+        "name": "CIB 6 analog input 1"
+      },
+      "cib2_itherm": {
+        "name": "CIB 2 room manager input"
+      },
+      "cib3_itherm": {
+        "name": "CIB 3 room manager input"
+      },
+      "cib4_itherm": {
+        "name": "CIB 4 room manager input"
+      },
+      "cib5_itherm": {
+        "name": "CIB 5 room manager input"
+      },
+      "cib7_ai1": {
+        "name": "CIB 7 analog input 1"
+      },
+      "cib8_ai1": {
+        "name": "CIB 8 analog input 1"
+      }
+    },
+    "binary_sensor": {
+      "compressor": {
+        "name": "Compressor"
+      },
+      "compressor_request": {
+        "name": "Compressor request"
+      },
+      "compressor_blocked": {
+        "name": "Compressor blocked"
+      },
+      "heat_pump_circulation": {
+        "name": "Circulation pump"
+      },
+      "brine_pump": {
+        "name": "Brine pump"
+      },
+      "compressor_ready": {
+        "name": "Compressor ready"
+      },
+      "compressor_on_delay": {
+        "name": "Anti-short-cycle, start delay"
+      },
+      "compressor_off_delay": {
+        "name": "Anti-short-cycle, stop delay"
+      },
+      "valve_dhw": {
+        "name": "3-way valve on hot water"
+      },
+      "dhw_request": {
+        "name": "Hot water request"
+      },
+      "dhw_heating": {
+        "name": "Hot water heating"
+      },
+      "heating_request": {
+        "name": "Operation request"
+      },
+      "heating_active": {
+        "name": "Heating active"
+      },
+      "mixer_1_closing": {
+        "name": "Mixer 1 closing"
+      },
+      "mixer_1_opening": {
+        "name": "Mixer 1 opening"
+      },
+      "mixer_2_closing": {
+        "name": "Mixer 2 closing"
+      },
+      "mixer_2_opening": {
+        "name": "Mixer 2 opening"
+      },
+      "circuit_1_pump": {
+        "name": "Circuit 1 pump"
+      },
+      "circuit_2_pump": {
+        "name": "Circuit 2 pump"
+      },
+      "circuit_3_pump": {
+        "name": "Circuit 3 pump"
+      },
+      "circuit_4_pump": {
+        "name": "Circuit 4 pump"
+      },
+      "circuit_1": {
+        "name": "Heating circuit 1"
+      },
+      "circuit_2": {
+        "name": "Heating circuit 2"
+      },
+      "circuit_3": {
+        "name": "Heating circuit 3"
+      },
+      "circuit_4": {
+        "name": "Heating circuit 4"
+      },
+      "electric_heater": {
+        "name": "Electric heater"
+      },
+      "electric_heater_1": {
+        "name": "Electric heater stage 1"
+      },
+      "electric_heater_2": {
+        "name": "Electric heater stage 2"
+      },
+      "dhw_direct_reheat": {
+        "name": "Hot water direct reheating"
+      },
+      "dhw_indirect_reheat": {
+        "name": "Hot water indirect reheating"
+      },
+      "legionella": {
+        "name": "Legionella protection request"
+      },
+      "external_heat": {
+        "name": "External heat source"
+      },
+      "defrost": {
+        "name": "Defrosting"
+      },
+      "pool_heating": {
+        "name": "Pool heating"
+      },
+      "pool_filter": {
+        "name": "Pool filter"
+      },
+      "cooling_output": {
+        "name": "Cooling output"
+      },
+      "utility_lock": {
+        "name": "Utility lock"
+      },
+      "summer_mode": {
+        "name": "Summer operation"
+      },
+      "external_control": {
+        "name": "External control active"
+      },
+      "fault": {
+        "name": "Fault"
+      },
+      "service_due": {
+        "name": "Service warning"
+      },
+      "fault_b01": {
+        "name": "Fault: sensor B01"
+      },
+      "fault_b02": {
+        "name": "Fault: sensor B02"
+      },
+      "fault_b03": {
+        "name": "Fault: sensor B03"
+      },
+      "fault_b04": {
+        "name": "Fault: sensor B04"
+      },
+      "fault_b11": {
+        "name": "Fault: sensor B11"
+      },
+      "fault_b12": {
+        "name": "Fault: sensor B12"
+      },
+      "fault_b13": {
+        "name": "Fault: sensor B13"
+      },
+      "fault_b14": {
+        "name": "Fault: sensor B14"
+      },
+      "fault_b17": {
+        "name": "Fault: sensor B17"
+      },
+      "fault_mix_module_1": {
+        "name": "Fault: mixer module 1 communication"
+      },
+      "fault_mix_module_2": {
+        "name": "Fault: mixer module 2 communication"
+      },
+      "fault_phase": {
+        "name": "Fault: phase sequence"
+      },
+      "fault_high_pressure": {
+        "name": "Fault: compressor high pressure"
+      },
+      "fault_low_pressure": {
+        "name": "Fault: compressor low pressure"
+      },
+      "fault_compressor_overload": {
+        "name": "Fault: compressor thermal overload"
+      },
+      "fault_fan": {
+        "name": "Fault: fan"
+      },
+      "fault_dhw_reheat": {
+        "name": "Fault: hot water direct reheating"
+      },
+      "fault_heating_too_hot": {
+        "name": "Fault: heating system too hot"
+      },
+      "fault_heating_too_cold": {
+        "name": "Fault: heating system too cold"
+      },
+      "fault_secondary_flow": {
+        "name": "Fault: low flow in secondary circuit"
+      },
+      "fault_electric_heater": {
+        "name": "Fault: electric heater"
+      },
+      "fault_b07": {
+        "name": "Fault: sensor B07"
+      },
+      "fault_b08": {
+        "name": "Fault: sensor B08"
+      },
+      "fault_primary_flow": {
+        "name": "Fault: flow in brine circuit"
+      },
+      "fault_pool_module": {
+        "name": "Fault: pool module communication"
+      },
+      "fault_b16": {
+        "name": "Fault: sensor B16"
+      },
+      "fault_eev_communication": {
+        "name": "Fault: expansion valve communication"
+      },
+      "fault_eev_eeprom": {
+        "name": "Fault: expansion valve EEPROM"
+      },
+      "fault_eev_s1": {
+        "name": "Fault: expansion valve probe S1"
+      },
+      "fault_eev_s2": {
+        "name": "Fault: expansion valve probe S2"
+      },
+      "fault_eev_motor": {
+        "name": "Fault: expansion valve motor"
+      },
+      "fault_ec_fan": {
+        "name": "Fault: EC fan communication"
+      },
+      "fault_b10": {
+        "name": "Fault: sensor B10"
+      },
+      "fault_cooling_module": {
+        "name": "Fault: cooling module communication"
+      },
+      "fault_b19": {
+        "name": "Fault: sensor B19"
+      },
+      "fault_buffer_module": {
+        "name": "Fault: large buffer module communication"
+      },
+      "fault_b18": {
+        "name": "Fault: sensor B18"
+      },
+      "fault_compressor_low_power": {
+        "name": "Fault: low compressor output"
+      },
+      "plc_di0": {
+        "name": "PLC digital input 0"
+      },
+      "plc_di1": {
+        "name": "PLC digital input 1"
+      },
+      "plc_di2": {
+        "name": "PLC digital input 2"
+      },
+      "plc_di3": {
+        "name": "PLC digital input 3"
+      },
+      "plc_di4": {
+        "name": "PLC digital input 4"
+      },
+      "plc_di5": {
+        "name": "PLC digital input 5"
+      },
+      "plc_di6": {
+        "name": "PLC digital input 6"
+      },
+      "plc_di7": {
+        "name": "PLC digital input 7"
+      },
+      "plc_di8": {
+        "name": "PLC digital input 8"
+      },
+      "plc_di9": {
+        "name": "PLC digital input 9"
+      },
+      "plc_do0": {
+        "name": "PLC relay output 0"
+      },
+      "plc_do1": {
+        "name": "PLC relay output 1"
+      },
+      "plc_do2": {
+        "name": "PLC relay output 2"
+      },
+      "plc_do3": {
+        "name": "PLC relay output 3"
+      },
+      "plc_do4": {
+        "name": "PLC relay output 4"
+      },
+      "plc_do5": {
+        "name": "PLC relay output 5"
+      },
+      "plc_do6": {
+        "name": "PLC relay output 6"
+      },
+      "plc_do7": {
+        "name": "PLC relay output 7"
+      },
+      "plc_do8": {
+        "name": "PLC relay output 8"
+      },
+      "plc_do9": {
+        "name": "PLC relay output 9"
+      },
+      "plc_do10": {
+        "name": "PLC relay output 10"
+      },
+      "input_circuit_1": {
+        "name": "Input: circuit 1 request"
+      },
+      "input_circuit_2": {
+        "name": "Input: circuit 2 request"
+      },
+      "input_universal": {
+        "name": "Input: universal"
+      },
+      "input_utility": {
+        "name": "Input: utility lock 230 V"
+      },
+      "input_phase": {
+        "name": "Input: phase sequence"
+      },
+      "input_high_pressure": {
+        "name": "Input: high pressure"
+      },
+      "input_low_pressure": {
+        "name": "Input: low pressure"
+      },
+      "input_overload": {
+        "name": "Input: compressor overload"
+      },
+      "input_fan": {
+        "name": "Input: fan fault"
+      },
+      "input_dhw_reheat": {
+        "name": "Input: hot water reheating fault"
+      },
+      "input_electric_heater": {
+        "name": "Input: electric heater fault"
+      },
+      "input_circuit_3": {
+        "name": "Input: circuit 3 request"
+      },
+      "input_dhw_block": {
+        "name": "Input: block hot water"
+      },
+      "input_block": {
+        "name": "Input: block heat pump"
+      },
+      "input_continuous": {
+        "name": "Input: continuous heating"
+      },
+      "input_primary_flow": {
+        "name": "Input: brine flow"
+      },
+      "input_smart_grid": {
+        "name": "Input: smart grid 2"
+      },
+      "input_pool": {
+        "name": "Input: pool request"
+      },
+      "relay_circulation": {
+        "name": "Relay: circulation pump"
+      },
+      "relay_fan": {
+        "name": "Relay: fan"
+      },
+      "relay_evaporator_fan": {
+        "name": "Relay: evaporator fan"
+      },
+      "relay_defrost": {
+        "name": "Relay: defrost valve"
+      },
+      "relay_drip_tray": {
+        "name": "Relay: drip tray"
+      },
+      "relay_dhw_valve": {
+        "name": "Relay: hot water valve"
+      },
+      "relay_dhw_reheat": {
+        "name": "Relay: hot water reheating"
+      },
+      "relay_universal_1": {
+        "name": "Relay: universal output 1"
+      },
+      "relay_universal_2": {
+        "name": "Relay: universal output 2"
+      },
+      "relay_brine_pump": {
+        "name": "Relay: brine pump"
+      },
+      "relay_cooling_mv1": {
+        "name": "Relay: cooling solenoid MV1"
+      },
+      "universal_1_heater": {
+        "name": "Universal output 1: heater 1"
+      },
+      "universal_1_alarm": {
+        "name": "Universal output 1: alarm"
+      },
+      "universal_1_schedule": {
+        "name": "Universal output 1: schedule"
+      },
+      "universal_1_outdoor": {
+        "name": "Universal output 1: outdoor"
+      },
+      "universal_2_heater": {
+        "name": "Universal output 2: heater 2"
+      },
+      "universal_2_external": {
+        "name": "Universal output 2: external heat"
+      },
+      "universal_2_alarm": {
+        "name": "Universal output 2: alarm"
+      },
+      "universal_2_schedule": {
+        "name": "Universal output 2: schedule"
+      },
+      "universal_2_outdoor": {
+        "name": "Universal output 2: outdoor"
+      },
+      "relay_mixer_1_close": {
+        "name": "Relay: mixer 1 close"
+      },
+      "relay_mixer_1_open": {
+        "name": "Relay: mixer 1 open"
+      },
+      "relay_mixer_2_close": {
+        "name": "Relay: mixer 2 close"
+      },
+      "relay_mixer_2_open": {
+        "name": "Relay: mixer 2 open"
+      },
+      "relay_pool_pump": {
+        "name": "Relay: pool pump"
+      },
+      "relay_pool_filter": {
+        "name": "Relay: pool filter"
+      },
+      "relay_cooling_valve": {
+        "name": "Relay: cooling valve"
+      },
+      "insufficient_power": {
+        "name": "Output insufficient"
+      },
+      "blocked_fault": {
+        "name": "Blocked by fault"
+      },
+      "blocked_state": {
+        "name": "Blocked by operating state"
+      },
+      "circuit_too_hot": {
+        "name": "Heat pump circuit too hot"
+      },
+      "source_too_cold": {
+        "name": "Source too cold, heating"
+      },
+      "source_too_hot": {
+        "name": "Source too hot, heating"
+      },
+      "circuit_too_cold": {
+        "name": "Heat pump circuit too cold"
+      },
+      "circuit_too_cold_defrost": {
+        "name": "Circuit too cold to defrost"
+      },
+      "brine_too_cold": {
+        "name": "Brine too cold"
+      },
+      "brine_too_hot": {
+        "name": "Brine too hot"
+      },
+      "source_too_cold_cooling": {
+        "name": "Source too cold, cooling"
+      },
+      "source_too_hot_cooling": {
+        "name": "Source too hot, cooling"
+      },
+      "circuit_too_cold_cooling": {
+        "name": "Circuit too cold, cooling"
+      },
+      "circuit_too_hot_cooling": {
+        "name": "Circuit too hot, cooling"
+      },
+      "blocked_bivalent": {
+        "name": "Blocked, bivalent alternative"
+      },
+      "defrost_fan_overrun": {
+        "name": "Defrost by fan overrun"
+      },
+      "fan_running": {
+        "name": "Fan running"
+      },
+      "defrost_fan_request": {
+        "name": "Fan defrost request"
+      },
+      "defrost_reverse_request": {
+        "name": "Reverse defrost request"
+      },
+      "defrost_reverse": {
+        "name": "Reverse defrost running"
+      },
+      "return_limit": {
+        "name": "Maximum return temperature"
+      },
+      "dhw_comfort_request": {
+        "name": "Hot water comfort request"
+      },
+      "dhw_comfort_blocked": {
+        "name": "Hot water comfort reheating blocked by schedule"
+      },
+      "dhw_blocked_external": {
+        "name": "Hot water blocked externally"
+      },
+      "dhw_setback_request": {
+        "name": "Hot water setback request"
+      },
+      "dhw_direct_request": {
+        "name": "Direct reheating request"
+      },
+      "dhw_indirect_request": {
+        "name": "Indirect reheating request"
+      },
+      "heating_general_request": {
+        "name": "General heating request"
+      },
+      "circuits_running": {
+        "name": "Heating circuits running"
+      },
+      "screed_buffer": {
+        "name": "Screed program, buffer"
+      },
+      "screed_mixer_1": {
+        "name": "Screed program, mixer 1"
+      },
+      "screed_mixer_2": {
+        "name": "Screed program, mixer 2"
+      },
+      "pool_request": {
+        "name": "Pool heating request"
+      },
+      "dhw_preheating": {
+        "name": "Hot water preheating"
+      },
+      "continuous_operation": {
+        "name": "Continuous operation, external"
+      },
+      "target_from_mixer_1": {
+        "name": "Heating target set by mixer 1"
+      },
+      "target_from_mixer_2": {
+        "name": "Heating target set by mixer 2"
+      },
+      "room_1_online": {
+        "name": "Room manager 1 online"
+      },
+      "room_1_heating": {
+        "name": "Room manager 1 heating request"
+      },
+      "room_1_cooling": {
+        "name": "Room manager 1 cooling request"
+      },
+      "room_2_online": {
+        "name": "Room manager 2 online"
+      },
+      "room_2_heating": {
+        "name": "Room manager 2 heating request"
+      },
+      "room_2_cooling": {
+        "name": "Room manager 2 cooling request"
+      },
+      "room_3_online": {
+        "name": "Room manager 3 online"
+      },
+      "room_3_heating": {
+        "name": "Room manager 3 heating request"
+      },
+      "room_3_cooling": {
+        "name": "Room manager 3 cooling request"
+      },
+      "room_4_online": {
+        "name": "Room manager 4 online"
+      },
+      "room_4_heating": {
+        "name": "Room manager 4 heating request"
+      },
+      "room_4_cooling": {
+        "name": "Room manager 4 cooling request"
+      },
+      "external_heat_delay": {
+        "name": "External heat source anti-cycling"
+      },
+      "gsm_modem": {
+        "name": "GSM modem connected"
+      },
+      "gsm_sim": {
+        "name": "GSM SIM inserted"
+      },
+      "gsm_signal": {
+        "name": "GSM signal"
+      },
+      "demo_mode": {
+        "name": "Demo mode"
+      },
+      "test_mode": {
+        "name": "Test mode"
+      },
+      "service_mode": {
+        "name": "Service mode"
+      },
+      "pin_warning": {
+        "name": "PIN activation warning"
+      },
+      "pin_alarm": {
+        "name": "PIN service alarm"
+      },
+      "home_server_mode": {
+        "name": "Kermi home server active"
+      }
+    },
+    "number": {
+      "buffer_setpoint": {
+        "name": "Buffer setpoint override value"
+      },
+      "buffer_hysteresis_set": {
+        "name": "Buffer hysteresis override value"
+      },
+      "dhw_setpoint": {
+        "name": "Hot water setpoint override value"
+      },
+      "dhw_hysteresis_set": {
+        "name": "Hot water hysteresis override value"
+      },
+      "mixer_1_setpoint": {
+        "name": "Mixer 1 setpoint override value"
+      },
+      "mixer_2_setpoint": {
+        "name": "Mixer 2 setpoint override value"
+      },
+      "cooling_setpoint": {
+        "name": "Cooling setpoint override value"
+      },
+      "cooling_hysteresis_set": {
+        "name": "Cooling hysteresis override value"
+      },
+      "mixer_1_cooling_setpoint": {
+        "name": "Mixer 1 cooling setpoint override value"
+      },
+      "mixer_2_cooling_setpoint": {
+        "name": "Mixer 2 cooling setpoint override value"
+      },
+      "pool_setpoint": {
+        "name": "Pool setpoint override value"
+      },
+      "pool_hysteresis_set": {
+        "name": "Pool hysteresis override value"
+      },
+      "pool_flow_setpoint": {
+        "name": "Pool heating water setpoint override value"
+      }
+    },
+    "switch": {
+      "buffer_setpoint": {
+        "name": "Buffer setpoint override"
+      },
+      "buffer_hysteresis_set": {
+        "name": "Buffer hysteresis override"
+      },
+      "dhw_setpoint": {
+        "name": "Hot water setpoint override"
+      },
+      "dhw_hysteresis_set": {
+        "name": "Hot water hysteresis override"
+      },
+      "mixer_1_setpoint": {
+        "name": "Mixer 1 setpoint override"
+      },
+      "mixer_2_setpoint": {
+        "name": "Mixer 2 setpoint override"
+      },
+      "cooling_setpoint": {
+        "name": "Cooling setpoint override"
+      },
+      "cooling_hysteresis_set": {
+        "name": "Cooling hysteresis override"
+      },
+      "mixer_1_cooling_setpoint": {
+        "name": "Mixer 1 cooling setpoint override"
+      },
+      "mixer_2_cooling_setpoint": {
+        "name": "Mixer 2 cooling setpoint override"
+      },
+      "pool_setpoint": {
+        "name": "Pool setpoint override"
+      },
+      "pool_hysteresis_set": {
+        "name": "Pool hysteresis override"
+      },
+      "pool_flow_setpoint": {
+        "name": "Pool heating water setpoint override"
+      },
+      "request_operation": {
+        "name": "Request operation"
+      },
+      "utility_lock_set": {
+        "name": "Set utility lock"
+      },
+      "block_dhw": {
+        "name": "Block hot water"
+      },
+      "block_dhw_reheat": {
+        "name": "Block electric hot water heating"
+      },
+      "block_compressor": {
+        "name": "Block compressor"
+      },
+      "block_electric_heater": {
+        "name": "Block electric heater"
+      },
+      "block_external_heat": {
+        "name": "Block external heat source"
+      },
+      "circuit_1_request": {
+        "name": "Request circuit 1"
+      },
+      "circuit_2_request": {
+        "name": "Request circuit 2"
+      },
+      "circuit_3_request": {
+        "name": "Request circuit 3"
+      },
+      "circuit_4_request": {
+        "name": "Request circuit 4"
+      },
+      "pool_request_set": {
+        "name": "Request pool heating"
+      },
+      "pool_block": {
+        "name": "Block pool heating"
+      },
+      "setting_compressor_off": {
+        "name": "Setting: compressor off"
+      },
+      "setting_heater_off": {
+        "name": "Setting: electric heater off"
+      },
+      "setting_extra_heat": {
+        "name": "Setting: allow additional heat source"
+      },
+      "setting_operate_on_fault": {
+        "name": "Setting: standard operation on fault"
+      },
+      "setting_show_faults": {
+        "name": "Setting: show faults"
+      },
+      "setting_manual_mixer_1": {
+        "name": "Setting: manual mixer 1 setpoint"
+      },
+      "setting_manual_mixer_2": {
+        "name": "Setting: manual mixer 2 setpoint"
+      },
+      "setting_dhw": {
+        "name": "Setting: hot water heating"
+      },
+      "setting_curve_or_constant": {
+        "name": "Setting: weather curve / constant"
+      },
+      "setting_dhw_release": {
+        "name": "Setting: release hot water heating"
+      },
+      "setting_room_1_thermostat": {
+        "name": "Setting: room manager 1 thermostat"
+      },
+      "setting_room_1_party": {
+        "name": "Setting: room manager 1 party mode"
+      },
+      "setting_room_1_lock": {
+        "name": "Setting: room manager 1 child lock"
+      },
+      "setting_room_2_thermostat": {
+        "name": "Setting: room manager 2 thermostat"
+      },
+      "setting_room_2_party": {
+        "name": "Setting: room manager 2 party mode"
+      },
+      "setting_room_2_lock": {
+        "name": "Setting: room manager 2 child lock"
+      },
+      "setting_room_3_thermostat": {
+        "name": "Setting: room manager 3 thermostat"
+      },
+      "setting_room_3_party": {
+        "name": "Setting: room manager 3 party mode"
+      },
+      "setting_room_3_lock": {
+        "name": "Setting: room manager 3 child lock"
+      },
+      "setting_room_4_thermostat": {
+        "name": "Setting: room manager 4 thermostat"
+      },
+      "setting_room_4_party": {
+        "name": "Setting: room manager 4 party mode"
+      },
+      "setting_room_4_lock": {
+        "name": "Setting: room manager 4 child lock"
+      },
+      "setting_standby": {
+        "name": "Setting: standby"
+      },
+      "setting_external_heat_off": {
+        "name": "Setting: external heat source off"
+      },
+      "setting_summer_heating": {
+        "name": "Setting: heating in summer"
+      },
+      "setting_pool": {
+        "name": "Setting: pool heating"
+      },
+      "setting_winter_cooling": {
+        "name": "Setting: cooling in winter"
+      }
+    },
+    "button": {
+      "release_all": {
+        "name": "Release all overrides"
+      },
+      "fault_reset": {
+        "name": "Reset fault"
+      }
+    }
+  }
+}

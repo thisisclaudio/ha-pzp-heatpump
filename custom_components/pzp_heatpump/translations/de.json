@@ -1,0 +1,1078 @@
+{
+  "title": "PZP / Kermi Wärmepumpe",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wärmepumpe verbinden",
+        "description": "Adresse des Wärmepumpenreglers. Beim Einrichten wird nur gelesen.",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port",
+          "unit_id": "Modbus Unit-ID"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port",
+          "unit_id": "Modbus Unit-ID"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Antwort über Modbus TCP. Der Regler bedient nur wenige Verbindungen gleichzeitig; in zwei Minuten erneut versuchen.",
+      "not_supported": "Dieses Gerät ist kein PZP-/Kermi-Regler."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet",
+      "reconfigure_successful": "Verbindung geändert",
+      "unique_id_mismatch": "Das ist eine andere Wärmepumpe"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "description": "Die Grenzen gelten für Vorgaben aus Home Assistant. Das Maximum muss zu dem passen, was die Fußbodenheizung verträgt.",
+        "data": {
+          "scan_interval": "Abfrageintervall",
+          "buffer_setpoint_min": "Puffer Sollwert: Minimum",
+          "buffer_setpoint_max": "Puffer Sollwert: Maximum",
+          "dhw_setpoint_min": "Warmwasser Sollwert: Minimum",
+          "dhw_setpoint_max": "Warmwasser Sollwert: Maximum"
+        }
+      }
+    },
+    "error": {
+      "invalid_range": "Jedes Minimum muss unter dem Maximum liegen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "operating_state": {
+        "name": "Betriebszustand",
+        "state": {
+          "fault": "Störung",
+          "utility_lock": "EVU-Sperre",
+          "defrost": "Abtauung",
+          "hot_water": "Warmwasser laden",
+          "buffer": "Puffer laden",
+          "standby": "Bereitschaft",
+          "idle": "Verdichter aus"
+        }
+      },
+      "heat_pump_return": {
+        "name": "Rücklauf (B01)"
+      },
+      "heat_pump_flow": {
+        "name": "Vorlauf (B02)"
+      },
+      "evaporator_ambient": {
+        "name": "Verdampferumgebung (B03)"
+      },
+      "evaporator_surface": {
+        "name": "Verdampferoberfläche (B04)"
+      },
+      "buffer_temperature": {
+        "name": "Pufferspeicher (B11)"
+      },
+      "dhw_temperature": {
+        "name": "Warmwasserspeicher (B12)"
+      },
+      "mixer_1_temperature": {
+        "name": "Vorlauf nach Mischer 1 (B13)"
+      },
+      "mixer_2_temperature": {
+        "name": "Vorlauf nach Mischer 2 (B14)"
+      },
+      "outdoor_temperature": {
+        "name": "Außentemperatur (B17)"
+      },
+      "room_1_temperature": {
+        "name": "Roommanager 1"
+      },
+      "room_2_temperature": {
+        "name": "Roommanager 2"
+      },
+      "room_3_temperature": {
+        "name": "Roommanager 3"
+      },
+      "room_4_temperature": {
+        "name": "Roommanager 4"
+      },
+      "brine_in": {
+        "name": "Sole vom Erdreich (B07)"
+      },
+      "brine_out": {
+        "name": "Sole zum Erdreich (B08)"
+      },
+      "pool_temperature": {
+        "name": "Schwimmbad (B16)"
+      },
+      "cooling_return": {
+        "name": "Kühlung Rücklauf (B10)"
+      },
+      "heating_flow": {
+        "name": "Vorlauf Heizsystem (B19)"
+      },
+      "dhw_info_temperature": {
+        "name": "Warmwasser Information (B18)"
+      },
+      "outdoor_average_season": {
+        "name": "Außentemperatur Mittel Saison"
+      },
+      "outdoor_average_control": {
+        "name": "Außentemperatur Mittel Regelung"
+      },
+      "compressor_available_power": {
+        "name": "Verfügbare Leistung Verdichter"
+      },
+      "max_power_input": {
+        "name": "Maximale Leistungsaufnahme WP"
+      },
+      "season": {
+        "name": "Saison",
+        "state": {
+          "winter": "Winter",
+          "summer": "Sommer"
+        }
+      },
+      "mixer_1_target": {
+        "name": "Mischer 1 Sollwert"
+      },
+      "mixer_2_target": {
+        "name": "Mischer 2 Sollwert"
+      },
+      "dhw_target": {
+        "name": "Warmwasser Sollwert aktiv"
+      },
+      "dhw_hysteresis": {
+        "name": "Warmwasser Hysterese aktiv"
+      },
+      "screed_progress": {
+        "name": "Funktionsheizen Fortschritt"
+      },
+      "screed_target": {
+        "name": "Funktionsheizen Temperatur"
+      },
+      "heating_target": {
+        "name": "Heizung Sollwert Regelung"
+      },
+      "buffer_hysteresis": {
+        "name": "Puffer Hysterese aktiv"
+      },
+      "dhw_preheat_target": {
+        "name": "Warmwasservorerwärmung Sollwert"
+      },
+      "buffer_target": {
+        "name": "Puffer Sollwert aktiv"
+      },
+      "buffer_control_temperature": {
+        "name": "Heizungsrücklauf Regelwert"
+      },
+      "mixer_1_cooling_target": {
+        "name": "Mischer 1 Sollwert Kühlung"
+      },
+      "mixer_2_cooling_target": {
+        "name": "Mischer 2 Sollwert Kühlung"
+      },
+      "cooling_target": {
+        "name": "Kühlung Sollwert aktiv"
+      },
+      "bivalence_heating": {
+        "name": "Bivalenzstatus Heizen"
+      },
+      "bivalence_dhw": {
+        "name": "Bivalenzstatus Warmwasser"
+      },
+      "circuit_count": {
+        "name": "Anzahl Heizkreise"
+      },
+      "mixer_count": {
+        "name": "Anzahl Mischer"
+      },
+      "heating_curve": {
+        "name": "Heizkurve"
+      },
+      "heating_curve_mixer_1": {
+        "name": "Heizkurve Mischer 1"
+      },
+      "heating_curve_mixer_2": {
+        "name": "Heizkurve Mischer 2"
+      },
+      "state_word": {
+        "name": "Statuswort"
+      },
+      "plc_ai0": {
+        "name": "SPS Analogeingang 0"
+      },
+      "plc_ai1": {
+        "name": "SPS Analogeingang 1"
+      },
+      "plc_ai2": {
+        "name": "SPS Analogeingang 2"
+      },
+      "plc_ai3": {
+        "name": "SPS Analogeingang 3"
+      },
+      "plc_ai4": {
+        "name": "SPS Analogeingang 4"
+      },
+      "plc_ai5": {
+        "name": "SPS Analogeingang 5"
+      },
+      "cib1_ai1": {
+        "name": "CIB 1 Analogeingang 1"
+      },
+      "cib1_ai2": {
+        "name": "CIB 1 Analogeingang 2"
+      },
+      "cib6_ai1": {
+        "name": "CIB 6 Analogeingang 1"
+      },
+      "cib2_itherm": {
+        "name": "CIB 2 Roommanager-Eingang"
+      },
+      "cib3_itherm": {
+        "name": "CIB 3 Roommanager-Eingang"
+      },
+      "cib4_itherm": {
+        "name": "CIB 4 Roommanager-Eingang"
+      },
+      "cib5_itherm": {
+        "name": "CIB 5 Roommanager-Eingang"
+      },
+      "cib7_ai1": {
+        "name": "CIB 7 Analogeingang 1"
+      },
+      "cib8_ai1": {
+        "name": "CIB 8 Analogeingang 1"
+      }
+    },
+    "binary_sensor": {
+      "compressor": {
+        "name": "Verdichter"
+      },
+      "compressor_request": {
+        "name": "Verdichter Anforderung"
+      },
+      "compressor_blocked": {
+        "name": "Verdichter blockiert"
+      },
+      "heat_pump_circulation": {
+        "name": "Umwälzpumpe"
+      },
+      "brine_pump": {
+        "name": "Solepumpe"
+      },
+      "compressor_ready": {
+        "name": "Verdichter betriebsbereit"
+      },
+      "compressor_on_delay": {
+        "name": "Taktschutz Einschaltsperre"
+      },
+      "compressor_off_delay": {
+        "name": "Taktschutz Abschaltsperre"
+      },
+      "valve_dhw": {
+        "name": "3-Wege-Ventil auf Warmwasser"
+      },
+      "dhw_request": {
+        "name": "Warmwasser Anforderung"
+      },
+      "dhw_heating": {
+        "name": "Warmwassererwärmung"
+      },
+      "heating_request": {
+        "name": "Anforderung an Betrieb"
+      },
+      "heating_active": {
+        "name": "Heizung läuft"
+      },
+      "mixer_1_closing": {
+        "name": "Mischer 1 schließt"
+      },
+      "mixer_1_opening": {
+        "name": "Mischer 1 öffnet"
+      },
+      "mixer_2_closing": {
+        "name": "Mischer 2 schließt"
+      },
+      "mixer_2_opening": {
+        "name": "Mischer 2 öffnet"
+      },
+      "circuit_1_pump": {
+        "name": "Pumpe Heizkreis 1"
+      },
+      "circuit_2_pump": {
+        "name": "Pumpe Heizkreis 2"
+      },
+      "circuit_3_pump": {
+        "name": "Pumpe Heizkreis 3"
+      },
+      "circuit_4_pump": {
+        "name": "Pumpe Heizkreis 4"
+      },
+      "circuit_1": {
+        "name": "Heizkreis 1"
+      },
+      "circuit_2": {
+        "name": "Heizkreis 2"
+      },
+      "circuit_3": {
+        "name": "Heizkreis 3"
+      },
+      "circuit_4": {
+        "name": "Heizkreis 4"
+      },
+      "electric_heater": {
+        "name": "Elektroheizstab"
+      },
+      "electric_heater_1": {
+        "name": "Elektroheizstab Stufe 1"
+      },
+      "electric_heater_2": {
+        "name": "Elektroheizstab Stufe 2"
+      },
+      "dhw_direct_reheat": {
+        "name": "Warmwasser direkte Nacherwärmung"
+      },
+      "dhw_indirect_reheat": {
+        "name": "Warmwasser indirekte Nacherwärmung"
+      },
+      "legionella": {
+        "name": "Legionellenschutz Anforderung"
+      },
+      "external_heat": {
+        "name": "Externe Wärmequelle"
+      },
+      "defrost": {
+        "name": "Abtauung"
+      },
+      "pool_heating": {
+        "name": "Schwimmbeckenheizung"
+      },
+      "pool_filter": {
+        "name": "Schwimmbeckenfiltration"
+      },
+      "cooling_output": {
+        "name": "Schaltausgang Kühlen"
+      },
+      "utility_lock": {
+        "name": "EVU-Sperre"
+      },
+      "summer_mode": {
+        "name": "Sommerbetrieb"
+      },
+      "external_control": {
+        "name": "Übergeordnete Steuerung aktiv"
+      },
+      "fault": {
+        "name": "Störung"
+      },
+      "service_due": {
+        "name": "Service-Warnung"
+      },
+      "fault_b01": {
+        "name": "Störung: Fühler B01"
+      },
+      "fault_b02": {
+        "name": "Störung: Fühler B02"
+      },
+      "fault_b03": {
+        "name": "Störung: Fühler B03"
+      },
+      "fault_b04": {
+        "name": "Störung: Fühler B04"
+      },
+      "fault_b11": {
+        "name": "Störung: Fühler B11"
+      },
+      "fault_b12": {
+        "name": "Störung: Fühler B12"
+      },
+      "fault_b13": {
+        "name": "Störung: Fühler B13"
+      },
+      "fault_b14": {
+        "name": "Störung: Fühler B14"
+      },
+      "fault_b17": {
+        "name": "Störung: Fühler B17"
+      },
+      "fault_mix_module_1": {
+        "name": "Störung: Kommunikation Mischermodul 1"
+      },
+      "fault_mix_module_2": {
+        "name": "Störung: Kommunikation Mischermodul 2"
+      },
+      "fault_phase": {
+        "name": "Störung: Phasenfolge"
+      },
+      "fault_high_pressure": {
+        "name": "Störung: Hochdruck Verdichter"
+      },
+      "fault_low_pressure": {
+        "name": "Störung: Niederdruck Verdichter"
+      },
+      "fault_compressor_overload": {
+        "name": "Störung: Thermische Überlastung Verdichter"
+      },
+      "fault_fan": {
+        "name": "Störung: Ventilator"
+      },
+      "fault_dhw_reheat": {
+        "name": "Störung: Direkte Warmwassernacherwärmung"
+      },
+      "fault_heating_too_hot": {
+        "name": "Störung: Heizanlage zu heiß"
+      },
+      "fault_heating_too_cold": {
+        "name": "Störung: Heizanlage zu kalt"
+      },
+      "fault_secondary_flow": {
+        "name": "Störung: Zu wenig Durchfluss Sekundärkreis"
+      },
+      "fault_electric_heater": {
+        "name": "Störung: Elektroheizstab"
+      },
+      "fault_b07": {
+        "name": "Störung: Fühler B07"
+      },
+      "fault_b08": {
+        "name": "Störung: Fühler B08"
+      },
+      "fault_primary_flow": {
+        "name": "Störung: Durchfluss Solekreis"
+      },
+      "fault_pool_module": {
+        "name": "Störung: Kommunikation Schwimmbadmodul"
+      },
+      "fault_b16": {
+        "name": "Störung: Fühler B16"
+      },
+      "fault_eev_communication": {
+        "name": "Störung: Kommunikation EEV-Steuerung"
+      },
+      "fault_eev_eeprom": {
+        "name": "Störung: EEPROM EEV-Steuerung"
+      },
+      "fault_eev_s1": {
+        "name": "Störung: EEV Sonde S1"
+      },
+      "fault_eev_s2": {
+        "name": "Störung: EEV Sonde S2"
+      },
+      "fault_eev_motor": {
+        "name": "Störung: EEV Motor"
+      },
+      "fault_ec_fan": {
+        "name": "Störung: Kommunikation EC-Ventilator"
+      },
+      "fault_b10": {
+        "name": "Störung: Fühler B10"
+      },
+      "fault_cooling_module": {
+        "name": "Störung: Kommunikation Kühlmodul"
+      },
+      "fault_b19": {
+        "name": "Störung: Fühler B19"
+      },
+      "fault_buffer_module": {
+        "name": "Störung: Kommunikation Großpuffermodul"
+      },
+      "fault_b18": {
+        "name": "Störung: Fühler B18"
+      },
+      "fault_compressor_low_power": {
+        "name": "Störung: Niedrige Verdichterleistung"
+      },
+      "plc_di0": {
+        "name": "SPS Digitaleingang 0"
+      },
+      "plc_di1": {
+        "name": "SPS Digitaleingang 1"
+      },
+      "plc_di2": {
+        "name": "SPS Digitaleingang 2"
+      },
+      "plc_di3": {
+        "name": "SPS Digitaleingang 3"
+      },
+      "plc_di4": {
+        "name": "SPS Digitaleingang 4"
+      },
+      "plc_di5": {
+        "name": "SPS Digitaleingang 5"
+      },
+      "plc_di6": {
+        "name": "SPS Digitaleingang 6"
+      },
+      "plc_di7": {
+        "name": "SPS Digitaleingang 7"
+      },
+      "plc_di8": {
+        "name": "SPS Digitaleingang 8"
+      },
+      "plc_di9": {
+        "name": "SPS Digitaleingang 9"
+      },
+      "plc_do0": {
+        "name": "SPS Relaisausgang 0"
+      },
+      "plc_do1": {
+        "name": "SPS Relaisausgang 1"
+      },
+      "plc_do2": {
+        "name": "SPS Relaisausgang 2"
+      },
+      "plc_do3": {
+        "name": "SPS Relaisausgang 3"
+      },
+      "plc_do4": {
+        "name": "SPS Relaisausgang 4"
+      },
+      "plc_do5": {
+        "name": "SPS Relaisausgang 5"
+      },
+      "plc_do6": {
+        "name": "SPS Relaisausgang 6"
+      },
+      "plc_do7": {
+        "name": "SPS Relaisausgang 7"
+      },
+      "plc_do8": {
+        "name": "SPS Relaisausgang 8"
+      },
+      "plc_do9": {
+        "name": "SPS Relaisausgang 9"
+      },
+      "plc_do10": {
+        "name": "SPS Relaisausgang 10"
+      },
+      "input_circuit_1": {
+        "name": "Eingang: Anforderung Heizkreis 1"
+      },
+      "input_circuit_2": {
+        "name": "Eingang: Anforderung Heizkreis 2"
+      },
+      "input_universal": {
+        "name": "Eingang: Universal"
+      },
+      "input_utility": {
+        "name": "Eingang: EVU 230 V"
+      },
+      "input_phase": {
+        "name": "Eingang: Phasenfolge"
+      },
+      "input_high_pressure": {
+        "name": "Eingang: Hochdruck"
+      },
+      "input_low_pressure": {
+        "name": "Eingang: Niederdruck"
+      },
+      "input_overload": {
+        "name": "Eingang: Verdichter Überlast"
+      },
+      "input_fan": {
+        "name": "Eingang: Ventilatorstörung"
+      },
+      "input_dhw_reheat": {
+        "name": "Eingang: Störung WW-Nacherwärmung"
+      },
+      "input_electric_heater": {
+        "name": "Eingang: Störung Elektroheizstab"
+      },
+      "input_circuit_3": {
+        "name": "Eingang: Anforderung Heizkreis 3"
+      },
+      "input_dhw_block": {
+        "name": "Eingang: Warmwasser blockieren"
+      },
+      "input_block": {
+        "name": "Eingang: Wärmepumpe sperren"
+      },
+      "input_continuous": {
+        "name": "Eingang: Heizung Dauerbetrieb"
+      },
+      "input_primary_flow": {
+        "name": "Eingang: Durchfluss Solekreis"
+      },
+      "input_smart_grid": {
+        "name": "Eingang: Smart Grid 2"
+      },
+      "input_pool": {
+        "name": "Eingang: Anforderung Schwimmbad"
+      },
+      "relay_circulation": {
+        "name": "Relais: Umwälzpumpe"
+      },
+      "relay_fan": {
+        "name": "Relais: Ventilator"
+      },
+      "relay_evaporator_fan": {
+        "name": "Relais: Verdampferlüfter"
+      },
+      "relay_defrost": {
+        "name": "Relais: Abtauventil"
+      },
+      "relay_drip_tray": {
+        "name": "Relais: Tropfschale"
+      },
+      "relay_dhw_valve": {
+        "name": "Relais: Warmwasserventil"
+      },
+      "relay_dhw_reheat": {
+        "name": "Relais: Warmwassernacherwärmung"
+      },
+      "relay_universal_1": {
+        "name": "Relais: Universalausgang 1"
+      },
+      "relay_universal_2": {
+        "name": "Relais: Universalausgang 2"
+      },
+      "relay_brine_pump": {
+        "name": "Relais: Solepumpe"
+      },
+      "relay_cooling_mv1": {
+        "name": "Relais: Kühl-Magnetventil MV1"
+      },
+      "universal_1_heater": {
+        "name": "Universalausgang 1: E-Stab 1"
+      },
+      "universal_1_alarm": {
+        "name": "Universalausgang 1: Störmeldung"
+      },
+      "universal_1_schedule": {
+        "name": "Universalausgang 1: Zeitprogramm"
+      },
+      "universal_1_outdoor": {
+        "name": "Universalausgang 1: Außentemperatur"
+      },
+      "universal_2_heater": {
+        "name": "Universalausgang 2: E-Stab 2"
+      },
+      "universal_2_external": {
+        "name": "Universalausgang 2: Externe Wärme"
+      },
+      "universal_2_alarm": {
+        "name": "Universalausgang 2: Störmeldung"
+      },
+      "universal_2_schedule": {
+        "name": "Universalausgang 2: Zeitprogramm"
+      },
+      "universal_2_outdoor": {
+        "name": "Universalausgang 2: Außentemperatur"
+      },
+      "relay_mixer_1_close": {
+        "name": "Relais: Mischer 1 zu"
+      },
+      "relay_mixer_1_open": {
+        "name": "Relais: Mischer 1 auf"
+      },
+      "relay_mixer_2_close": {
+        "name": "Relais: Mischer 2 zu"
+      },
+      "relay_mixer_2_open": {
+        "name": "Relais: Mischer 2 auf"
+      },
+      "relay_pool_pump": {
+        "name": "Relais: Schwimmbadpumpe"
+      },
+      "relay_pool_filter": {
+        "name": "Relais: Schwimmbadfilter"
+      },
+      "relay_cooling_valve": {
+        "name": "Relais: Kühlventil"
+      },
+      "insufficient_power": {
+        "name": "Leistung unzureichend"
+      },
+      "blocked_fault": {
+        "name": "Blockiert durch Störung"
+      },
+      "blocked_state": {
+        "name": "Blockiert durch Betriebszustand"
+      },
+      "circuit_too_hot": {
+        "name": "WP-Kreis zu heiß"
+      },
+      "source_too_cold": {
+        "name": "Quelle zu kalt (Heizen)"
+      },
+      "source_too_hot": {
+        "name": "Quelle zu warm (Heizen)"
+      },
+      "circuit_too_cold": {
+        "name": "WP-Kreis zu kalt"
+      },
+      "circuit_too_cold_defrost": {
+        "name": "WP-Kreis zu kalt für Abtauung"
+      },
+      "brine_too_cold": {
+        "name": "Sole zu kalt"
+      },
+      "brine_too_hot": {
+        "name": "Sole zu warm"
+      },
+      "source_too_cold_cooling": {
+        "name": "Quelle zu kalt (Kühlen)"
+      },
+      "source_too_hot_cooling": {
+        "name": "Quelle zu warm (Kühlen)"
+      },
+      "circuit_too_cold_cooling": {
+        "name": "WP-Kreis zu kalt (Kühlen)"
+      },
+      "circuit_too_hot_cooling": {
+        "name": "WP-Kreis zu heiß (Kühlen)"
+      },
+      "blocked_bivalent": {
+        "name": "Blockiert, bivalent alternativ"
+      },
+      "defrost_fan_overrun": {
+        "name": "Abtauung durch Ventilatornachlauf"
+      },
+      "fan_running": {
+        "name": "Ventilatorbetrieb"
+      },
+      "defrost_fan_request": {
+        "name": "Anforderung Ventilatorabtauung"
+      },
+      "defrost_reverse_request": {
+        "name": "Anforderung Abtauung Reversierung"
+      },
+      "defrost_reverse": {
+        "name": "Abtauung Reversierung läuft"
+      },
+      "return_limit": {
+        "name": "Höchsttemperatur WP-Rücklauf"
+      },
+      "dhw_comfort_request": {
+        "name": "Warmwasser Komfort-Anforderung"
+      },
+      "dhw_comfort_blocked": {
+        "name": "Komfort-Nacherwärmung durch Zeitprogramm blockiert"
+      },
+      "dhw_blocked_external": {
+        "name": "Warmwasser extern blockiert"
+      },
+      "dhw_setback_request": {
+        "name": "Warmwasser Absenk-Anforderung"
+      },
+      "dhw_direct_request": {
+        "name": "Anforderung direkte Nacherwärmung"
+      },
+      "dhw_indirect_request": {
+        "name": "Anforderung indirekte Nacherwärmung"
+      },
+      "heating_general_request": {
+        "name": "Allgemeine Heizanforderung"
+      },
+      "circuits_running": {
+        "name": "Heizkreise in Betrieb"
+      },
+      "screed_buffer": {
+        "name": "Funktionsheizen Speicher"
+      },
+      "screed_mixer_1": {
+        "name": "Funktionsheizen Mischer 1"
+      },
+      "screed_mixer_2": {
+        "name": "Funktionsheizen Mischer 2"
+      },
+      "pool_request": {
+        "name": "Anforderung Schwimmbeckenheizung"
+      },
+      "dhw_preheating": {
+        "name": "Warmwasservorerwärmung läuft"
+      },
+      "continuous_operation": {
+        "name": "Dauerbetrieb extern"
+      },
+      "target_from_mixer_1": {
+        "name": "Heizsollwert durch Mischer 1"
+      },
+      "target_from_mixer_2": {
+        "name": "Heizsollwert durch Mischer 2"
+      },
+      "room_1_online": {
+        "name": "Roommanager 1 online"
+      },
+      "room_1_heating": {
+        "name": "Roommanager 1 Heizanforderung"
+      },
+      "room_1_cooling": {
+        "name": "Roommanager 1 Kühlanforderung"
+      },
+      "room_2_online": {
+        "name": "Roommanager 2 online"
+      },
+      "room_2_heating": {
+        "name": "Roommanager 2 Heizanforderung"
+      },
+      "room_2_cooling": {
+        "name": "Roommanager 2 Kühlanforderung"
+      },
+      "room_3_online": {
+        "name": "Roommanager 3 online"
+      },
+      "room_3_heating": {
+        "name": "Roommanager 3 Heizanforderung"
+      },
+      "room_3_cooling": {
+        "name": "Roommanager 3 Kühlanforderung"
+      },
+      "room_4_online": {
+        "name": "Roommanager 4 online"
+      },
+      "room_4_heating": {
+        "name": "Roommanager 4 Heizanforderung"
+      },
+      "room_4_cooling": {
+        "name": "Roommanager 4 Kühlanforderung"
+      },
+      "external_heat_delay": {
+        "name": "Abschaltschutz externe Wärmequelle"
+      },
+      "gsm_modem": {
+        "name": "GSM-Modem angeschlossen"
+      },
+      "gsm_sim": {
+        "name": "GSM SIM-Karte eingelegt"
+      },
+      "gsm_signal": {
+        "name": "GSM-Signal"
+      },
+      "demo_mode": {
+        "name": "Demo-Modus"
+      },
+      "test_mode": {
+        "name": "Testmodus"
+      },
+      "service_mode": {
+        "name": "Service-Modus"
+      },
+      "pin_warning": {
+        "name": "Warnung PIN-Aktivierung"
+      },
+      "pin_alarm": {
+        "name": "Service-Alarm PIN"
+      },
+      "home_server_mode": {
+        "name": "Kermi Home-Server aktiv"
+      }
+    },
+    "number": {
+      "buffer_setpoint": {
+        "name": "Puffer Sollwert Vorgabe"
+      },
+      "buffer_hysteresis_set": {
+        "name": "Puffer Hysterese Vorgabe"
+      },
+      "dhw_setpoint": {
+        "name": "Warmwasser Sollwert Vorgabe"
+      },
+      "dhw_hysteresis_set": {
+        "name": "Warmwasser Hysterese Vorgabe"
+      },
+      "mixer_1_setpoint": {
+        "name": "Mischer 1 Sollwert Vorgabe"
+      },
+      "mixer_2_setpoint": {
+        "name": "Mischer 2 Sollwert Vorgabe"
+      },
+      "cooling_setpoint": {
+        "name": "Kühlung Sollwert Vorgabe"
+      },
+      "cooling_hysteresis_set": {
+        "name": "Kühlung Hysterese Vorgabe"
+      },
+      "mixer_1_cooling_setpoint": {
+        "name": "Mischer 1 Kühl-Sollwert Vorgabe"
+      },
+      "mixer_2_cooling_setpoint": {
+        "name": "Mischer 2 Kühl-Sollwert Vorgabe"
+      },
+      "pool_setpoint": {
+        "name": "Schwimmbad Sollwert Vorgabe"
+      },
+      "pool_hysteresis_set": {
+        "name": "Schwimmbad Hysterese Vorgabe"
+      },
+      "pool_flow_setpoint": {
+        "name": "Schwimmbad Heizwasser Sollwert Vorgabe"
+      }
+    },
+    "switch": {
+      "buffer_setpoint": {
+        "name": "Puffer Sollwert übersteuern"
+      },
+      "buffer_hysteresis_set": {
+        "name": "Puffer Hysterese übersteuern"
+      },
+      "dhw_setpoint": {
+        "name": "Warmwasser Sollwert übersteuern"
+      },
+      "dhw_hysteresis_set": {
+        "name": "Warmwasser Hysterese übersteuern"
+      },
+      "mixer_1_setpoint": {
+        "name": "Mischer 1 Sollwert übersteuern"
+      },
+      "mixer_2_setpoint": {
+        "name": "Mischer 2 Sollwert übersteuern"
+      },
+      "cooling_setpoint": {
+        "name": "Kühlung Sollwert übersteuern"
+      },
+      "cooling_hysteresis_set": {
+        "name": "Kühlung Hysterese übersteuern"
+      },
+      "mixer_1_cooling_setpoint": {
+        "name": "Mischer 1 Kühl-Sollwert übersteuern"
+      },
+      "mixer_2_cooling_setpoint": {
+        "name": "Mischer 2 Kühl-Sollwert übersteuern"
+      },
+      "pool_setpoint": {
+        "name": "Schwimmbad Sollwert übersteuern"
+      },
+      "pool_hysteresis_set": {
+        "name": "Schwimmbad Hysterese übersteuern"
+      },
+      "pool_flow_setpoint": {
+        "name": "Schwimmbad Heizwasser Sollwert übersteuern"
+      },
+      "request_operation": {
+        "name": "Betrieb anfordern"
+      },
+      "utility_lock_set": {
+        "name": "EVU-Sperre setzen"
+      },
+      "block_dhw": {
+        "name": "Warmwasser blockieren"
+      },
+      "block_dhw_reheat": {
+        "name": "Elektrische WW-Bereitung blockieren"
+      },
+      "block_compressor": {
+        "name": "Verdichter blockieren"
+      },
+      "block_electric_heater": {
+        "name": "Elektroheizstab blockieren"
+      },
+      "block_external_heat": {
+        "name": "Externe Wärmequelle blockieren"
+      },
+      "circuit_1_request": {
+        "name": "Heizkreis 1 anfordern"
+      },
+      "circuit_2_request": {
+        "name": "Heizkreis 2 anfordern"
+      },
+      "circuit_3_request": {
+        "name": "Heizkreis 3 anfordern"
+      },
+      "circuit_4_request": {
+        "name": "Heizkreis 4 anfordern"
+      },
+      "pool_request_set": {
+        "name": "Schwimmbeckenheizung anfordern"
+      },
+      "pool_block": {
+        "name": "Schwimmbeckenheizung blockieren"
+      },
+      "setting_compressor_off": {
+        "name": "Einstellung: Verdichter Abschaltung"
+      },
+      "setting_heater_off": {
+        "name": "Einstellung: Elektroheizstab aus"
+      },
+      "setting_extra_heat": {
+        "name": "Einstellung: Zusatzwärmequelle erlauben"
+      },
+      "setting_operate_on_fault": {
+        "name": "Einstellung: Standardbetrieb bei Störung"
+      },
+      "setting_show_faults": {
+        "name": "Einstellung: Störungsanzeige"
+      },
+      "setting_manual_mixer_1": {
+        "name": "Einstellung: Mischer 1 manueller Sollwert"
+      },
+      "setting_manual_mixer_2": {
+        "name": "Einstellung: Mischer 2 manueller Sollwert"
+      },
+      "setting_dhw": {
+        "name": "Einstellung: Trinkwassererwärmung"
+      },
+      "setting_curve_or_constant": {
+        "name": "Einstellung: Witterungsgeführt / konstant"
+      },
+      "setting_dhw_release": {
+        "name": "Einstellung: WW-Erwärmung freigeben"
+      },
+      "setting_room_1_thermostat": {
+        "name": "Einstellung: Roommanager 1 Thermostat"
+      },
+      "setting_room_1_party": {
+        "name": "Einstellung: Roommanager 1 Partymodus"
+      },
+      "setting_room_1_lock": {
+        "name": "Einstellung: Roommanager 1 Kindersicherung"
+      },
+      "setting_room_2_thermostat": {
+        "name": "Einstellung: Roommanager 2 Thermostat"
+      },
+      "setting_room_2_party": {
+        "name": "Einstellung: Roommanager 2 Partymodus"
+      },
+      "setting_room_2_lock": {
+        "name": "Einstellung: Roommanager 2 Kindersicherung"
+      },
+      "setting_room_3_thermostat": {
+        "name": "Einstellung: Roommanager 3 Thermostat"
+      },
+      "setting_room_3_party": {
+        "name": "Einstellung: Roommanager 3 Partymodus"
+      },
+      "setting_room_3_lock": {
+        "name": "Einstellung: Roommanager 3 Kindersicherung"
+      },
+      "setting_room_4_thermostat": {
+        "name": "Einstellung: Roommanager 4 Thermostat"
+      },
+      "setting_room_4_party": {
+        "name": "Einstellung: Roommanager 4 Partymodus"
+      },
+      "setting_room_4_lock": {
+        "name": "Einstellung: Roommanager 4 Kindersicherung"
+      },
+      "setting_standby": {
+        "name": "Einstellung: Bereitschaftsmodus"
+      },
+      "setting_external_heat_off": {
+        "name": "Einstellung: Externe Wärmequelle aus"
+      },
+      "setting_summer_heating": {
+        "name": "Einstellung: Heizung im Sommer"
+      },
+      "setting_pool": {
+        "name": "Einstellung: Schwimmbeckenheizung"
+      },
+      "setting_winter_cooling": {
+        "name": "Einstellung: Kühlung im Winter"
+      }
+    },
+    "button": {
+      "release_all": {
+        "name": "Alle Übersteuerungen beenden"
+      },
+      "fault_reset": {
+        "name": "Störung zurücksetzen"
+      }
+    }
+  }
+}

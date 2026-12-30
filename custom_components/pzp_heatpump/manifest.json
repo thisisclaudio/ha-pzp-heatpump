@@ -1,0 +1,14 @@
+{
+  "domain": "pzp_heatpump",
+  "name": "PZP / Kermi Heat Pump",
+  "codeowners": ["@thisisclaudio"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/thisisclaudio/ha-pzp-heatpump",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/thisisclaudio/ha-pzp-heatpump/issues",
+  "loggers": ["custom_components.pzp_heatpump"],
+  "requirements": [],
+  "version": "0.1.0"
+}
