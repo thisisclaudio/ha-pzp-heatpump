@@ -16,6 +16,10 @@ Setup only reads. It finds out which registers the firmware knows and which sens
 fitted; what is not fitted is created but disabled, so everything stays accessible.
 Minimum/maximum of the setpoints and the polling interval are under **Configure**.
 
+The controller accepts **one Modbus client at a time** and needs about two seconds between
+connections. The integration therefore connects briefly for each poll. Any other Modbus
+client on the heat pump (second Home Assistant, Node-RED, ...) must not hold the connection.
+
 ## Card
 
 ```yaml

@@ -37,7 +37,6 @@ from .points import (
     REG,
     RELEASE_REGISTERS,
     SENSORS,
-    SETTINGS,
     Override,
     Values,
 )
@@ -50,17 +49,17 @@ type Block = tuple[str, int, int]  # kind, first address, count
 
 ILLEGAL_ADDRESS = 2
 
-# The coils up to 1007 come in one request, so all of them are read every cycle.
+# Whole coil ranges, also unused ones: one long request is much cheaper than many short.
 FAST: set[Address] = (
     {(COIL, a) for a in range(1, 1008)}
     | {(REG, a) for a in (*range(100, 119), *range(130, 153), 5003)}
-    | {(COIL, EXTERNAL_CONTROL_COIL)}
+    | {(COIL, a) for a in range(EXTERNAL_CONTROL_COIL, 50034)}
 )
 SLOW: set[Address] = (
     {(REG, a) for a in range(12)}
     | {(p.kind, p.address) for p in (*SENSORS, *BINARY_SENSORS)}
-    | {(COIL, s.address) for s in SETTINGS}
-    | {(o.kind, o.address) for o in OVERRIDES}
+    | {(COIL, a) for a in range(2000, 2033)}
+    | {(REG, a) for a in range(50100, 50117)}
     | {(REG, a) for a in RELEASE_REGISTERS}
 ) - FAST
 
@@ -143,8 +142,8 @@ class PzpCoordinator(DataUpdateCoordinator[Values]):
     async def _session(self):
         """Hold the controller for a group of requests, then free the connection.
 
-        The controller was seen resetting a permanent connection and then refusing new
-        ones for about two minutes. Not holding it also leaves room for other clients.
+        The controller serves a single client and resets permanent connections after a
+        while. Closing between cycles avoids that and leaves room for other clients.
         """
         async with self._session_lock:
             try:
@@ -338,7 +337,7 @@ class PzpCoordinator(DataUpdateCoordinator[Values]):
             try:
                 async with self._session():
                     if is_active:
-                        if not was_active:
+                        if not self.active_overrides():
                             for register in RELEASE_REGISTERS:
                                 if self.supported((REG, register)):
                                     values |= await self._read((REG, register, 1))
@@ -360,7 +359,6 @@ class PzpCoordinator(DataUpdateCoordinator[Values]):
         await self._store.async_save(self.wanted)
         self.async_set_updated_data(values)
         if is_active or was_active:
-            self._slow_due = 0
             await self.async_request_refresh()
 
     async def _withdraw(self, override: Override, values: Values) -> None:
@@ -394,8 +392,8 @@ class PzpCoordinator(DataUpdateCoordinator[Values]):
                 f"Not confirmed ({err}). Without heartbeat the heat pump returns to its "
                 "own control after 100 seconds"
             ) from err
-        self._slow_due = 0
         self.async_set_updated_data(values)
+        await self.async_request_refresh()
 
     async def async_write_coil(self, address: int, value: bool, verify: bool) -> None:
         """Write a controller setting."""

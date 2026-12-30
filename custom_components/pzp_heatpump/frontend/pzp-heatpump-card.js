@@ -16,7 +16,7 @@ const TEXT = {
     running: "Pump running", stopped: "Pump off", missing: "No PZP / Kermi heat pump found. Add the integration first.",
     offline: "Heat pump not reachable", fault: "Fault reported by the heat pump",
     service: "Heat pump shows a service warning", lower: "lower", higher: "higher",
-    self: "Heat pump controls", ha: "Home Assistant controls",
+    busy: "Transferring …", self: "Heat pump controls", ha: "Home Assistant controls",
   },
   de: {
     ground: "Erdreich", heatpump: "Wärmepumpe", dhw: "Warmwasser", buffer: "Puffer",
@@ -27,7 +27,7 @@ const TEXT = {
     running: "Pumpe läuft", stopped: "Pumpe aus", missing: "Keine PZP-/Kermi-Wärmepumpe gefunden. Zuerst die Integration hinzufügen.",
     offline: "Wärmepumpe nicht erreichbar", fault: "Die Wärmepumpe meldet eine Störung",
     service: "Die Wärmepumpe zeigt eine Service-Warnung", lower: "niedriger", higher: "höher",
-    self: "Wärmepumpe regelt", ha: "Home Assistant regelt",
+    busy: "Wird übertragen …", self: "Wärmepumpe regelt", ha: "Home Assistant regelt",
   },
 };
 
@@ -340,12 +340,13 @@ class PzpHeatpumpCard extends HTMLElement {
     }
     this._controls = controls;
     this._pending = {};
+    this._busy = {};
     for (const k of controls) {
       const box = this._el(`c-${k}`);
       box.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => this._step(k, Number(b.dataset.step))));
       this._el(`c-${k}-switch`).addEventListener("change", (ev) => {
         const on = ev.target.checked;
-        this._call("switch", on ? "turn_on" : "turn_off", `switch.${k}_setpoint`);
+        this._call(k, "switch", on ? "turn_on" : "turn_off", `switch.${k}_setpoint`);
       });
     }
     const info = {
@@ -473,16 +474,18 @@ class PzpHeatpumpCard extends HTMLElement {
     const number = this._state(`number.${k}_setpoint`);
     const sw = this._state(`switch.${k}_setpoint`);
     const on = sw?.state === "on";
+    const busy = !!this._busy[k];
     this._el(`c-${k}`).classList.toggle("on", on);
-    this._text(`c-${k}-mode`, on ? t.ha : t.self);
+    this._text(`c-${k}-mode`, busy ? t.busy : on ? t.ha : t.self);
     const toggle = this._el(`c-${k}-switch`);
-    toggle.checked = on;
-    toggle.disabled = !sw;
-    const value = this._pending[k] ?? (number ? parseFloat(number.state) : null);
+    // While a change is under way keep showing what the user asked for.
+    if (!busy) toggle.checked = on;
+    toggle.disabled = !sw || busy;
+    const value = this._pending[k] ?? this._busy[k]?.value ?? (number ? parseFloat(number.state) : null);
     this._el(`c-${k}`).querySelector("output").textContent = this._degrees(value);
     const [minus, plus] = this._el(`c-${k}`).querySelectorAll("button");
-    minus.disabled = !number || value <= number.attributes.min;
-    plus.disabled = !number || value >= number.attributes.max;
+    minus.disabled = busy || !number || value <= number.attributes.min;
+    plus.disabled = busy || !number || value >= number.attributes.max;
   }
 
   _step(k, direction) {
@@ -502,16 +505,19 @@ class PzpHeatpumpCard extends HTMLElement {
     const pending = this._pending;
     this._pending = {};
     for (const [k, value] of Object.entries(pending)) {
-      await this._call("number", "set_value", `number.${k}_setpoint`, { value });
+      await this._call(k, "number", "set_value", `number.${k}_setpoint`, { value });
     }
   }
 
-  async _call(domain, service, key, data = {}) {
+  async _call(control, domain, service, key, data = {}) {
+    this._busy[control] = data;
+    this._updateControl(control);
     try {
       await this._hass.callService(domain, service, { entity_id: this._ids[key], ...data });
     } catch (err) {
       this.dispatchEvent(new CustomEvent("hass-notification", { detail: { message: err.message }, bubbles: true, composed: true }));
     }
+    delete this._busy[control];
     this._render(); // back to the real state, also after a refused change
   }
 }

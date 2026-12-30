@@ -12,8 +12,9 @@ DEFAULT_SCAN_INTERVAL = 10
 DEVICE_ID_REGISTER = 1
 DEVICE_ID = 0xAAA2
 
-# Status is read every cycle, settings and raw inputs only this often (seconds).
-SLOW_INTERVAL = 60
+# Status is read every cycle, settings and raw inputs only this often (seconds): the
+# controller needs about 0.6 s per request.
+SLOW_INTERVAL = 300
 # The controller falls back to its own regulation 100 s after the last heartbeat.
 # Checked at each poll, so this leaves room for several failed polls.
 HEARTBEAT_INTERVAL = 15

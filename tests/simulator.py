@@ -21,6 +21,8 @@ OWN = {144: REG[144], 137: REG[137]}
 last_heartbeat = -1e9
 writes: list[str] = []
 clients: set[asyncio.StreamWriter] = set()
+free_at = 0.0  # like the real controller: one client, two seconds pause
+violations: list[str] = []
 
 
 def refresh() -> None:
@@ -68,6 +70,11 @@ def handle(pdu: bytes) -> bytes:
 
 
 async def modbus(reader, writer):
+    global free_at
+    if clients or time.monotonic() < free_at:
+        violations.append("busy" if clients else "too early")
+        writer.close()
+        return
     clients.add(writer)
     try:
         while True:
@@ -79,6 +86,7 @@ async def modbus(reader, writer):
         pass
     finally:
         clients.discard(writer)
+        free_at = time.monotonic() + 2
         writer.close()
 
 
@@ -87,6 +95,8 @@ async def control(reader, writer):
     if parts[0] == "log":
         writer.write(("\n".join(writes) + "\n").encode())
         writes.clear()
+    elif parts[0] == "violations":
+        writer.write(" ".join(violations).encode())
     elif parts[0] == "drop":
         for client in list(clients):
             client.close()

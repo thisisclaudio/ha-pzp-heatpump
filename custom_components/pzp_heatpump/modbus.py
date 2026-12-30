@@ -4,6 +4,12 @@ from __future__ import annotations
 
 import asyncio
 import struct
+import time
+
+CONNECT_TIMEOUT = 8
+# Measured on a real controller: it serves exactly one client and needs about two seconds
+# after a disconnect before it accepts the next connection.
+RECONNECT_PAUSE = 2.5
 
 
 class ModbusError(Exception):
@@ -22,6 +28,9 @@ class ModbusResponseError(ModbusError):
 class ModbusClient:
     """One connection, one request at a time."""
 
+    # Shared, because the config flow and the coordinator use separate clients.
+    _free_at: dict[tuple[str, int], float] = {}
+
     def __init__(self, host: str, port: int, unit: int, timeout: float = 5) -> None:
         """Store the connection settings."""
         self._host, self._port, self._unit, self._timeout = host, port, unit, timeout
@@ -33,12 +42,31 @@ class ModbusClient:
     def _drop(self) -> None:
         if self._writer is not None:
             self._writer.close()
+            self._free_at[self._host, self._port] = time.monotonic() + RECONNECT_PAUSE
         self._reader = self._writer = None
 
     async def close(self) -> None:
-        """Close the connection."""
+        """Close the connection and let the controller confirm it."""
         async with self._lock:
-            self._drop()
+            if self._writer is None:
+                return
+            try:
+                async with asyncio.timeout(1.5):
+                    self._writer.write_eof()
+                    await self._reader.read()
+            except OSError:
+                pass
+            finally:
+                self._drop()
+
+    async def _connect(self) -> None:
+        pause = self._free_at.get((self._host, self._port), 0) - time.monotonic()
+        if pause > 0:
+            await asyncio.sleep(pause)
+        async with asyncio.timeout(CONNECT_TIMEOUT):
+            self._reader, self._writer = await asyncio.open_connection(
+                self._host, self._port
+            )
 
     async def _request(self, pdu: bytes) -> bytes:
         async with self._lock:
@@ -62,11 +90,9 @@ class ModbusClient:
                     raise
 
     async def _exchange(self, pdu: bytes) -> bytes:
+        if self._writer is None:
+            await self._connect()
         async with asyncio.timeout(self._timeout):
-            if self._writer is None:
-                self._reader, self._writer = await asyncio.open_connection(
-                    self._host, self._port
-                )
             self._transaction = self._transaction % 0xFFFF + 1
             self._writer.write(
                 struct.pack(">HHHB", self._transaction, 0, len(pdu) + 1, self._unit)
