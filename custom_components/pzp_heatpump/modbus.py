@@ -99,12 +99,16 @@ class ModbusClient:
                 + pdu
             )
             await self._writer.drain()
-            transaction, protocol, length, _ = struct.unpack(
-                ">HHHB", await self._reader.readexactly(7)
-            )
-            if transaction != self._transaction or protocol or not 3 <= length <= 260:
-                raise ModbusError("Response does not match the request")
-            answer = await self._reader.readexactly(length - 1)
+            while True:
+                transaction, protocol, length, _ = struct.unpack(
+                    ">HHHB", await self._reader.readexactly(7)
+                )
+                if protocol or not 3 <= length <= 260:
+                    raise ModbusError("Invalid response header")
+                answer = await self._reader.readexactly(length - 1)
+                # The controller sometimes repeats its previous answer: skip that one.
+                if transaction == self._transaction:
+                    break
         if answer[0] == pdu[0] | 0x80:
             raise ModbusResponseError(pdu[0], answer[1])
         if answer[0] != pdu[0]:

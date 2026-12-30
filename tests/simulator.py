@@ -76,11 +76,14 @@ async def modbus(reader, writer):
         writer.close()
         return
     clients.add(writer)
+    repeat = 2  # the real controller sometimes sends its first answer twice
     try:
         while True:
             tid, _, length, unit = struct.unpack(">HHHB", await reader.readexactly(7))
             answer = handle(await reader.readexactly(length - 1))
-            writer.write(struct.pack(">HHHB", tid, 0, len(answer) + 1, unit) + answer)
+            frame = struct.pack(">HHHB", tid, 0, len(answer) + 1, unit) + answer
+            writer.write(frame * repeat)
+            repeat = 1
             await writer.drain()
     except (EOFError, OSError):
         pass
