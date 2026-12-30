@@ -25,7 +25,11 @@ client on the heat pump (second Home Assistant, Node-RED, ...) must not hold the
 ```yaml
 type: custom:pzp-heatpump-card
 # optional: title, device_id (only needed with several heat pumps)
+animation: auto   # auto (default), always, off
 ```
+
+Only parts that are running move. `auto` stands still if the device asks for reduced motion
+(on Windows: Settings > Accessibility > Visual effects > Animation effects); `always` ignores that.
 
 The card is loaded by the integration, no resource entry needed. It finds its entities
 itself. Tap a value for its history. Heating circuit 2 appears once the entity

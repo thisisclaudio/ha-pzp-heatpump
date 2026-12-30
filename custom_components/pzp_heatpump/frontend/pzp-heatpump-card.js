@@ -52,7 +52,10 @@ const label = (id, x, y, anchor = "middle", cls = "value") =>
   `<text id="${id}" class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}"></text>`;
 const pump = (id, x, y, turn = 0) => `
   <g id="${id}" class="pump" transform="translate(${x} ${y}) rotate(${turn})">
-    <circle r="19"/><g class="spin"><path d="M-9 -11 L13 0 L-9 11 Z"/></g></g>`;
+    <circle r="19"/><circle class="ring" r="19"/><path d="M-9 -11 L13 0 L-9 11 Z"/></g>`;
+/* Small shapes that drift while their part is active; [x, y, delay in s] each. */
+const drift = (id, cls, items, shape) => `<g id="${id}" class="drift ${cls}">${items.map(([x, y, delay]) =>
+  `<g transform="translate(${x} ${y})"><g class="mote" style="animation-delay:-${delay}s">${shape}</g></g>`).join("")}</g>`;
 const zone = (id, inner) => `<g id="${id}" class="tap" tabindex="0" role="button">${inner}</g>`;
 
 function groundAndHeatPump(t) {
@@ -61,6 +64,8 @@ function groundAndHeatPump(t) {
   <path d="M20 214 a14 14 0 0 1 14 -14 H256 a14 14 0 0 1 14 14 Z" class="grass"/>
   <g class="stones"><ellipse cx="215" cy="395" rx="16" ry="8"/><ellipse cx="55" cy="440" rx="11" ry="6"/>
     <ellipse cx="228" cy="480" rx="22" ry="10"/><ellipse cx="190" cy="520" rx="10" ry="5"/></g>
+  ${drift("ground-left", "right", [[36, 300, 0], [36, 372, 1.3], [36, 446, 0.6]], '<path d="M0 -6 L7 0 L0 6"/>')}
+  ${drift("ground-right", "left", [[204, 402, 0.9], [204, 452, 0.2]], '<path d="M0 -6 L-7 0 L0 6"/>')}
   <text class="name onsoil" x="255" y="525" text-anchor="end">${t.ground}</text>
   <rect class="unit" x="340" y="130" width="260" height="320" rx="18"/>
   <text class="name" x="470" y="122" text-anchor="middle">${t.heatpump}</text>
@@ -75,7 +80,7 @@ function groundAndHeatPump(t) {
   <path class="zigzag" d="M560 226 l-10 12 l20 16 l-20 16 l20 16 l-20 16 l20 16 l-20 16 l10 14"/>
   <text class="small" x="404" y="230">${t.evaporator}</text>
   <text class="small" x="536" y="380" text-anchor="end">${t.condenser}</text>
-  ${zone("compressor", `<circle class="body" cx="470" cy="175" r="31"/>
+  ${zone("compressor", `<circle class="pulse" cx="470" cy="175" r="31"/><circle class="body" cx="470" cy="175" r="31"/>
     <g transform="translate(470 175)"><g class="spin"><path class="blade" d="M0 0 C4 -12 16 -18 20 -8 C14 -8 8 -6 0 0 C12 4 18 16 8 20 C8 14 6 8 0 0 C-4 12 -16 18 -20 8 C-14 8 -8 6 0 0 C-12 -4 -18 -16 -8 -20 C-8 -14 -6 -8 0 0Z"/></g></g>`)}
   <path class="expansion" d="M456 393 L484 417 V393 L456 417 Z"/>
   <text class="small" x="470" y="438" text-anchor="middle">${t.expansion}</text>
@@ -89,13 +94,15 @@ function groundAndHeatPump(t) {
 function tank(id, x, y, height, name) {
   return zone(`t-${id}`, `
     <rect id="${id}-body" x="${x}" y="${y}" width="110" height="${height}" rx="26" fill="url(#g-${id})" class="tank"/>
+    ${drift(`${id}-heat`, "up", [[20, 0, 0], [40, 0, 1.4], [58, 0, 0.7], [76, 0, 2.1], [92, 0, 0.3]].map(([dx, , d]) => [x + dx, y + height - 14, d]), '<circle r="4"/>')}
     <text class="name ontank" x="${x + 55}" y="${y + 32}" text-anchor="middle">${name}</text>
     ${label(`v-${id}`, x + 55, y + height / 2 + 12, "middle", "big ontank")}
     ${label(`s-${id}`, x + 55, y + height / 2 + 38, "middle", "small ontank")}`);
 }
 
+const floorPath = (id, d) => `<path class="floor" id="${id}" d="${d}"/><path class="flow thin" id="${id}-flow" d="${d}"/>`;
 const floor = (id, y) =>
-  `<path class="floor" id="${id}" d="M1098 ${y} H1176 V${y + 16} H1104 V${y + 32} H1176 V${y + 48} H1098"/>`;
+  floorPath(id, `M1098 ${y} H1176 V${y + 16} H1104 V${y + 32} H1176 V${y + 48} H1098`);
 
 function hydraulics(t, has) {
   const second = has.circuit2 ? `
@@ -127,7 +134,8 @@ function hydraulics(t, has) {
   ${pipe("c1-hot", has.mixer ? "M910 320 H985" : "M910 320 H1000")}
   ${pipe("c1-flow", (has.mixer ? "M985 320" : "M1000 320") + " H1060 V400 H1098")}
   ${mixer}
-  <path class="floor" id="c1-floor" d="M1098 400 H1176 V418 H1104 V436 H1176 V454 H1104 V472 H1176 V490 H1098"/>
+  ${floorPath("c1-floor", "M1098 400 H1176 V418 H1104 V436 H1176 V454 H1104 V472 H1176 V490 H1098")}
+  ${drift("c1-heat", "warmth", [[1116, 393, 0], [1140, 393, 0.9], [1164, 393, 1.8]], '<path d="M0 0 q-5 -5 0 -10 q5 -5 0 -10"/>')}
   ${zone("t-circuit1", `${pump("c1-pump", 1036, 320)}<text class="small" x="1140" y="508" text-anchor="middle">${has.circuit2 ? t.circuit1 : t.circuit}</text>`)}
   ${zone("t-c1", `${label("v-c1", 1137, has.circuit2 ? 355 : 340)}${label("s-c1", 1137, has.circuit2 ? 375 : 360, "middle", "small")}`)}
   ${tank("dhw", 800, 40, 190, t.dhw)}
@@ -184,9 +192,10 @@ const STYLE = `
   g .unit ~ .casing { stroke: none; }
   .pipe { fill: none; stroke: #9e9e9e; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; opacity: .4; transition: stroke 1s, opacity .6s; }
   .pipe.active { opacity: 1; }
-  .flow { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 3 19; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
-  .flow.active { opacity: .95; animation: flow 1s linear infinite; }
-  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .flow { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 9 17; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .6s; }
+  .flow.thin { stroke-width: 2.5; stroke-dasharray: 5 21; }
+  .flow.active { opacity: .9; animation: flow .9s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -26; } }
   .exchanger { fill: var(--ha-card-background, var(--card-background-color, #fff)); stroke: var(--divider-color, #bbb); stroke-width: 2; }
   .zigzag { fill: none; stroke: var(--secondary-text-color); stroke-width: 2.5; stroke-linejoin: round; }
   .expansion { fill: var(--ha-card-background, var(--card-background-color, #fff)); stroke: var(--primary-text-color); stroke-width: 2.5; stroke-linejoin: round; }
@@ -195,7 +204,22 @@ const STYLE = `
   .active > .body, .active .body, .pump.active circle { stroke: var(--state-active-color, #2e9e5b); stroke-width: 3.5; }
   .active .blade, .pump.active path { fill: var(--state-active-color, #2e9e5b); }
   .active .spin { animation: spin 1.6s linear infinite; }
-  .pump.active .spin { animation: none; }
+  .pump .ring { fill: none; stroke: none; }
+  .pump.active .ring { stroke: var(--ha-card-background, var(--card-background-color, #fff)); stroke-width: 4; stroke-dasharray: 7 22.85; animation: spin 1.8s linear infinite; }
+  .pulse { fill: none; stroke: var(--state-active-color, #2e9e5b); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .active .pulse { animation: pulse 1.8s ease-out infinite; }
+  @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.4); } }
+  .drift { pointer-events: none; }
+  .mote { opacity: 0; } .mote circle { fill: #fff; } .mote path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .right.active .mote { animation: right 2.4s linear infinite; }
+  .left.active .mote { animation: left 2.4s linear infinite; }
+  .up.active .mote { animation: up 3s ease-in infinite; } #dhw-heat.active .mote { animation-name: up-short; }
+  .warmth path { stroke: #e47430; } .warmth.active .mote { animation: warmth 2.7s ease-out infinite; }
+  @keyframes right { 30%, 60% { opacity: .75; } to { transform: translateX(38px); } }
+  @keyframes left { 30%, 60% { opacity: .75; } to { transform: translateX(-38px); } }
+  @keyframes up { 25% { opacity: .5; } 80% { opacity: .3; } to { transform: translateY(-195px); } }
+  @keyframes up-short { 25% { opacity: .5; } 80% { opacity: .3; } to { transform: translateY(-155px); } }
+  @keyframes warmth { 35% { opacity: .9; } to { transform: translateY(-12px); } }
   @keyframes spin { to { transform: rotate(360deg); } }
   .valve path { fill: var(--divider-color, #bdbdbd); transition: fill .5s; }
   .valve path.on { fill: var(--primary-color, #03a9f4); }
@@ -209,6 +233,7 @@ const STYLE = `
   .house { fill: none; stroke: var(--secondary-text-color); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
   .heater rect { fill: none; stroke: var(--divider-color, #bbb); stroke-width: 2; }
   .heater.active rect { fill: #d9482b; stroke: #d9482b; } .heater.active text { fill: #fff; }
+  .heater.active rect { animation: fade 1.6s ease-in-out infinite; }
   .state { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; line-height: 1.2; font-weight: 600; color: var(--primary-text-color); }
   .tap { cursor: pointer; outline: none; } .tap:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 3px; border-radius: 6px; }
   .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; }
@@ -220,7 +245,8 @@ const STYLE = `
   .stepper button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--divider-color, #ccc); background: none; color: var(--primary-text-color); font-size: 1.5rem; line-height: 1; cursor: pointer; }
   .stepper button:disabled { opacity: .35; cursor: default; }
   .stepper button:focus-visible { outline: 3px solid var(--primary-color); }
-  @media (prefers-reduced-motion: reduce) { .flow.active, .spin, .arrow { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { :host(:not([motion="always"])) svg * { animation: none !important; } }
+  :host([motion="off"]) svg * { animation: none !important; }
 `;
 
 class PzpHeatpumpCard extends HTMLElement {
@@ -231,12 +257,18 @@ class PzpHeatpumpCard extends HTMLElement {
       schema: [
         { name: "title", selector: { text: {} } },
         { name: "device_id", selector: { device: { integration: PLATFORM } } },
+        { name: "animation", selector: { select: { mode: "dropdown", options: ["auto", "always", "off"] } } },
       ],
+      computeHelper: (field) => field.name === "animation"
+        ? "auto: follows the animation setting of the device. always: moves even if the device has animations turned off." : undefined,
     };
   }
 
   setConfig(config) {
     this._config = config || {};
+    const motion = this._config.animation ?? "auto";
+    if (!["auto", "always", "off"].includes(motion)) throw new Error("animation must be auto, always or off");
+    this.setAttribute("motion", motion);
     this._shape = null;
     if (this._hass) this._render();
   }
@@ -413,6 +445,8 @@ class PzpHeatpumpCard extends HTMLElement {
     this._pipe("brine-in", brineIn, brine);
     this._pipe("brine-out", brineOut, brine);
     this._active("brine-pump", brine);
+    this._active("ground-left", brine);
+    this._active("ground-right", brine);
     this._pipe("gas", flow, compressor);
     this._pipe("liquid", brineOut, compressor);
     this._active("compressor", compressor);
@@ -427,6 +461,8 @@ class PzpHeatpumpCard extends HTMLElement {
     this._pipe("dhw-return", back, loop && toDhw);
     this._pipe("to-buffer", flow, loop && !toDhw);
     this._pipe("tank-return", back, loop && !toDhw);
+    this._active("dhw-heat", compressor && loop && toDhw);
+    this._active("buffer-heat", compressor && loop && !toDhw);
     this._el("way-dhw").classList.toggle("on", online && toDhw);
     this._el("way-buffer").classList.toggle("on", online && !toDhw);
     this._text("valve-state", online ? (toDhw ? t.to_dhw : t.to_buffer) : "");
@@ -444,6 +480,7 @@ class PzpHeatpumpCard extends HTMLElement {
     this._pipe("bypass", null, pump1);
     this._active("c1-pump", pump1);
     this._floor("c1-floor", mixed, pump1);
+    this._active("c1-heat", pump1);
     this._text("v-c1", this._degrees(mixed));
     this._text("s-c1", has.mixer ? `${t.target} ${this._degrees(this._number("mixer_1_target"))}` : "");
     if (has.mixer) {
@@ -466,7 +503,8 @@ class PzpHeatpumpCard extends HTMLElement {
     const el = this._el(id);
     if (!el) return;
     el.style.stroke = temperatureColor(temperature);
-    el.classList.toggle("active", on);
+    this._active(id, on);
+    this._active(`${id}-flow`, on);
   }
 
   _updateControl(k) {
