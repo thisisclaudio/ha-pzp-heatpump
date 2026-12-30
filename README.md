@@ -3,13 +3,13 @@
 Local integration for heat pumps with the PZP controller (Modbus TCP, device ID `0xAAA2`,
 also sold by Kermi), including a live diagram card. No cloud, no YAML, no extra Python packages.
 
-Written from *Protocol MODBUS_TCP for PZP_HP v02_17_00-0303* and checked by reading a
-brine heat pump with software 2.15.0, protocol 3.02.
+Written from *Protocol MODBUS_TCP for PZP_HP v02_17_00-0303* and checked on a brine
+heat pump with software 2.15.0, protocol 3.02 (reading, and the hot water override).
 
 ## Install
 
 Copy `custom_components/pzp_heatpump` to `/config/custom_components/` (or add this
-repository in the Marketplace if it is public), restart Home Assistant, then
+repository in the Marketplace), restart Home Assistant, then
 **Settings > Devices & services > Add integration > PZP / Kermi Heat Pump**.
 
 Setup only reads. It finds out which registers the firmware knows and which sensors are
@@ -36,8 +36,10 @@ The controller does not report the mixer position, only whether it is opening or
 ## Overriding setpoints
 
 Buffer and hot water each have a **number** (value) and a **switch** (override on/off).
-The number starts at the value the heat pump uses now, so switching on changes nothing
-until you change the number.
+The number starts at the value the heat pump uses now, so switching on does not change the
+target until you change the number. It can still start a hot water charge at once: on the
+tested unit the demand came within seconds, although the tank was above its restart
+temperature. Avoid switching the override on and off often.
 
 How it works, as the protocol defines it:
 
